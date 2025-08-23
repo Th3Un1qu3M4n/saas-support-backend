@@ -26,7 +26,6 @@ export class VapiService {
     if (!account) {
       throw new NotFoundException('No VAPI account connected for this org');
     }
-    console.log('decryptedKey',account.getDecryptedKey() )
     const decryptedKey = account.getDecryptedKey()
     return {account, lastDigitsOfKey: decryptedKey?.slice(decryptedKey?.length-4, decryptedKey?.length)};
   }
